@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Kanyadan - Gift Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .form-section {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .payment-section {
+            display: none;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .payment-section.active {
+            display: block;
+        }
+
+        .payment-section h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .payment-section p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .payment-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .payment-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .phonepe-btn {
+            background: #5f259f;
+            color: white;
+        }
+
+        .phonepe-btn:hover {
+            background: #4a1d7d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(95, 37, 159, 0.4);
+        }
+
+        .gpay-btn {
+            background: #2da94f;
+            color: white;
+        }
+
+        .gpay-btn:hover {
+            background: #248a3f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 169, 79, 0.4);
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            background: #f0f0f0;
+            color: #666;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .form-section, .payment-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌸 Wedding Kanyadan 🌸</h1>
+            <p>Your blessings mean the world to us</p>
+        </div>
+
+        <div class="form-section" id="formSection">
+            <form id="guestForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <input type="text" id="address" name="address" placeholder="Enter your address" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Continue to Payment</button>
+            </form>
+        </div>
+
+        <div class="payment-section" id="paymentSection">
+            <h2>Choose Payment Method</h2>
+            <p id="guestName">Thank you for your blessings!</p>
+
+            <div class="payment-buttons">
+                <a href="#" id="phonePeBtn" class="payment-btn phonepe-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                    </svg>
+                    Pay with PhonePe
+                </a>
+
+                <a href="#" id="gPayBtn" class="payment-btn gpay-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                    </svg>
+                    Pay with Google Pay
+                </a>
+            </div>
+
+            <button class="back-btn" onclick="goBack()">← Back to Form</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('guestForm');
+        const formSection = document.getElementById('formSection');
+        const paymentSection = document.getElementById('paymentSection');
+        const guestNameDisplay = document.getElementById('guestName');
+        const phonePeBtn = document.getElementById('phonePeBtn');
+        const gPayBtn = document.getElementById('gPayBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+
+            // Store data (in a real application, you'd send this to a server)
+            console.log('Guest Details:', { name, phone, address });
+
+            // Create transaction note with user details
+            const transactionNote = `${name}_${phone}_${address}`.replace(/\s+/g, '_');
+
+            // Update PhonePe URL
+            const phonePeUrl = `phonepe://pay?pa=Sauravchandraicici@ybl&pn=saurav_shadi&tn=${encodeURIComponent(transactionNote)}`;
+            phonePeBtn.href = phonePeUrl;
+
+            // Update Google Pay URL
+            const gPayUrl = `tez://upi/pay?pa=Sauravchandraicici@ybl&pn=saurav_shadi&tn=${encodeURIComponent(transactionNote)}`;
+            gPayBtn.href = gPayUrl;
+
+            // Update thank you message with guest name
+            guestNameDisplay.textContent = `Thank you, ${name}! Your blessings mean the world to us.`;
+
+            // Show payment section
+            formSection.style.display = 'none';
+            paymentSection.classList.add('active');
+        });
+
+        function goBack() {
+            paymentSection.classList.remove('active');
+            formSection.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
